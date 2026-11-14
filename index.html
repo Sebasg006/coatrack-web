@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Coatrack · App para entrenadores personales: clientes, medidas y progreso</title>
+<meta name="description" content="App gratuita para entrenadores personales: registra sesiones y rutinas, toma medidas, pliegues y porcentaje de grasa, ve el progreso de cada cliente en gráficas y envíale un informe en PDF. Funciona sin señal.">
+<link rel="canonical" href="https://coatrack.sebasg.com/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coatrack">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Coatrack · App para entrenadores personales: clientes, medidas y progreso">
+<meta property="og:description" content="App gratuita para entrenadores personales: registra sesiones y rutinas, toma medidas, pliegues y porcentaje de grasa, ve el progreso de cada cliente en gráficas y envíale un informe en PDF. Funciona sin señal.">
+<meta property="og:url" content="https://coatrack.sebasg.com/">
+<meta property="og:image" content="https://coatrack.sebasg.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Coatrack · App para entrenadores personales: clientes, medidas y progreso">
+<meta name="twitter:description" content="App gratuita para entrenadores personales: registra sesiones y rutinas, toma medidas, pliegues y porcentaje de grasa, ve el progreso de cada cliente en gráficas y envíale un informe en PDF. Funciona sin señal.">
+<meta name="twitter:image" content="https://coatrack.sebasg.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","name":"Coatrack","operatingSystem":"Android","applicationCategory":"HealthApplication",
+  "description":"App para entrenadores personales: clientes, sesiones, medidas corporales, porcentaje de grasa, progreso y PDF para el cliente.",
+  "url":"https://coatrack.sebasg.com/","image":"https://coatrack.sebasg.com/og-image.png","inLanguage":"es",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "author":{"@type":"Person","name":"Sebastián Giraldo Anaya","url":"https://sebasg.com"}},
+ {"@type":"WebSite","name":"Coatrack","url":"https://coatrack.sebasg.com/","inLanguage":"es"}
+]}
+</script>
+<meta name="theme-color" content="#0A0A0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0A0B;
+    --graphite: #141416;
+    --graphite2: #1D1D1F;
+    --line: #26262A;
+    --line2: #333336;
+    --chalk: #F5F5F7;
+    --dim: #9A9AA0;
+    --gold: #E8B923;
+    --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--chalk);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Regla: el motivo de la marca (cinta métrica) */
+  .ruler {
+    height: 28px;
+    background:
+      repeating-linear-gradient(90deg, var(--line2) 0 1px, transparent 1px 10px) bottom / 100% 8px no-repeat,
+      repeating-linear-gradient(90deg, #4A4A4F 0 1px, transparent 1px 50px) bottom / 100% 14px no-repeat,
+      repeating-linear-gradient(90deg, var(--gold) 0 1px, transparent 1px 100px) bottom / 100% 22px no-repeat;
+    border-bottom: 1px solid var(--line2);
+  }
+
+  /* Barra superior */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,10,11,0.86);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .mark { width: 30px; height: 30px; }
+  .brand span { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: 0.06em; text-transform: uppercase; }
+  nav.links { display: flex; gap: 28px; font-size: 14px; color: var(--dim); }
+  nav.links a { text-decoration: none; transition: color .15s; }
+  nav.links a:hover { color: var(--chalk); }
+  @media (max-width: 720px) { nav.links { display: none; } }
+
+  /* Hero */
+  .hero { padding: 72px 0 0; position: relative; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+    margin: 0 0 20px;
+  }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
+  h1 {
+    font-family: var(--display); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(52px, 8.4vw, 112px); line-height: 0.9; letter-spacing: 0.005em;
+    margin: 0 0 28px;
+  }
+  h1 em { font-style: normal; color: var(--gold); }
+  .lede { font-size: 18px; color: #C9C9CE; max-width: 520px; margin: 0 0 36px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px;
+    border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none;
+    transition: transform .15s, background .15s, border-color .15s;
+  }
+  .btn.play { background: var(--chalk); color: var(--ink); }
+  .btn.play small { display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #55555A; line-height: 1; }
+  .btn.play b { display: block; font-size: 16px; line-height: 1.2; }
+  .btn.play svg { width: 22px; height: 22px; }
+  .btn.ghost { border: 1px solid var(--line2); color: var(--chalk); }
+  .btn.ghost:hover { border-color: var(--dim); }
+  .btn:active { transform: translateY(1px); }
+
+  /* Teléfono */
+  .phone-col { position: relative; display: flex; justify-content: center; }
+  .phone {
+    width: 300px; border-radius: 44px; padding: 10px;
+    background: linear-gradient(160deg, #2B2B2F, #121214 60%);
+    box-shadow: 0 0 0 1px #3A3A3E, 0 40px 80px -30px rgba(0,0,0,0.9);
+    position: relative; z-index: 1;
+  }
+  .screen { border-radius: 35px; background: var(--ink); overflow: hidden; padding: 18px 16px 20px; min-height: 590px; }
+  .status { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); padding: 0 6px 14px; }
+  .screen h4 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 26px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .screen .sub { font-size: 12px; color: var(--dim); margin: 2px 0 14px; }
+  .card { background: var(--graphite2); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+  .card .label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; }
+  .card .big { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; margin-top: 6px; }
+  .card .big small { font-size: 18px; color: var(--dim); font-weight: 600; }
+  .delta { color: var(--gold); font-size: 13px; font-weight: 600; }
+  .chart { width: 100%; height: 92px; margin-top: 10px; display: block; }
+  .chart .path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.6s .4s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .tile { background: var(--graphite2); border-radius: 12px; padding: 10px; }
+  .tile .label { font-size: 9px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; }
+  .tile b { display: block; font-family: var(--display); font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .tile i { font-style: normal; font-size: 11px; color: var(--gold); font-weight: 600; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--graphite2); border-radius: 14px; font-size: 13px; }
+  .row .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; margin-right: 8px; }
+  .row span { color: var(--dim); font-size: 12px; }
+
+  /* Escala vertical al lado del teléfono */
+  .scale {
+    position: absolute; top: 24px; bottom: 24px; right: calc(50% + 170px); width: 40px;
+    background:
+      repeating-linear-gradient(180deg, var(--line2) 0 1px, transparent 1px 10px) right / 8px 100% no-repeat,
+      repeating-linear-gradient(180deg, #4A4A4F 0 1px, transparent 1px 50px) right / 14px 100% no-repeat;
+  }
+  .scale .mark-line { position: absolute; right: 0; top: 38%; width: 40px; height: 1px; background: var(--gold); }
+  .scale .mark-line::before { content: "68,4"; position: absolute; right: 46px; top: -9px; font-size: 12px; color: var(--gold); font-weight: 600; }
+  @media (max-width: 900px) { .scale { display: none; } }
+
+  .hero .ruler { margin-top: 72px; }
+
+  /* Bloques de funciones */
+  section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+  h2 {
+    font-family: var(--display); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(40px, 5.6vw, 72px); line-height: 0.92; margin: 0;
+  }
+  .sec-head p { color: #C9C9CE; margin: 0; max-width: 460px; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line2); }
+  .feat { padding: 28px 24px 32px 0; border-right: 1px solid var(--line); }
+  .feat + .feat { padding-left: 24px; }
+  .feat:last-child { border-right: 0; }
+  .feat .idx { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 0.12em; }
+  .feat h3 { font-family: var(--display); font-weight: 700; font-size: 28px; text-transform: uppercase; margin: 14px 0 10px; letter-spacing: 0.01em; }
+  .feat p { margin: 0 0 14px; color: var(--dim); font-size: 15px; }
+  .feat ul { list-style: none; padding: 0; margin: 0; font-size: 14px; color: #C9C9CE; }
+  .feat li { padding: 7px 0; border-top: 1px solid var(--line); }
+
+  /* Cifras */
+  .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line2); border-bottom: 1px solid var(--line2); }
+  .fig { padding: 36px 24px 32px 0; }
+  .fig + .fig { padding-left: 24px; border-left: 1px solid var(--line); }
+  .fig b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(56px, 7vw, 88px); line-height: 0.9; color: var(--chalk); }
+  .fig b sup { font-size: 0.4em; color: var(--gold); vertical-align: top; margin-left: 4px; }
+  .fig span { display: block; margin-top: 12px; color: var(--dim); font-size: 15px; max-width: 280px; }
+
+  /* Sin señal + privacidad */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--graphite); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+  .panel .idx { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .panel h3 { font-family: var(--display); font-weight: 800; font-size: 38px; line-height: 0.95; text-transform: uppercase; margin: 14px 0 12px; }
+  .panel p { color: #C9C9CE; margin: 0 0 10px; }
+  .panel a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(232,185,35,0.4); }
+  .queue { margin-top: 20px; display: grid; gap: 8px; }
+  .queue div { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border: 1px dashed var(--line2); border-radius: 12px; font-size: 14px; }
+  .queue div span { font-size: 12px; color: var(--dim); }
+  .queue div.sent { border-style: solid; border-color: rgba(232,185,35,0.45); }
+  .queue div.sent span { color: var(--gold); }
+
+  /* Cierre */
+  .closing { text-align: left; padding: 112px 0 96px; }
+  .closing h2 { font-size: clamp(48px, 7.6vw, 104px); max-width: 900px; margin-bottom: 32px; }
+
+  footer { padding: 40px 0 48px; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-start; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer nav a { text-decoration: none; color: #C9C9CE; }
+  footer nav a:hover { color: var(--gold); }
+  footer .brand .mark { width: 24px; height: 24px; }
+  footer .brand span { font-size: 18px; }
+  footer p { margin: 10px 0 0; }
+
+  @media (max-width: 900px) {
+    .hero { padding-top: 48px; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .sec-head { grid-template-columns: 1fr; gap: 20px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .feat, .feat + .feat { padding: 28px 20px 28px 0; border-right: 0; }
+    .feat:nth-child(2n) { padding-left: 20px; border-left: 1px solid var(--line); }
+    .feat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .split { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .feat:nth-child(2n) { padding-left: 0; border-left: 0; }
+    .feat + .feat { border-top: 1px solid var(--line); }
+    .figures { grid-template-columns: 1fr; }
+    .fig + .fig { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .phone { width: 280px; }
+    .panel { padding: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .chart .path { animation: none; stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Coatrack, inicio"><svg class="mark" role="img" aria-label="Coatrack" xmlns="http://www.w3.org/2000/svg" viewBox="150 150 720 720"><path  fill="#E8B923" fill-rule="evenodd" d="M432.2 829.5C406.8 823.1 385.9 815.1 362.1 803.0C339.6 791.5 339.7 792.4 360.6 791.7C387.6 790.8 404.8 788.3 434.0 781.0C509.9 762.1 598.4 713.4 652.9 660.5L665.3 648.5L657.5 658.5C617.0 710.2 566.1 755.1 491.9 804.8C467.6 821.0 448.4 833.0 446.8 833.0C446.1 832.9 439.5 831.4 432.2 829.5ZM353.0 753.9C329.1 751.6 304.0 745.4 281.0 736.3C267.5 731.0 268.1 731.5 257.3 718.0C246.5 704.5 237.0 690.7 228.1 675.1L221.0 662.7L261.3 642.2C283.4 631.0 301.9 621.4 302.5 620.9C303.1 620.3 302.2 617.6 300.2 613.4L297.0 606.9L281.7 614.8C255.3 628.6 215.3 649.0 214.8 649.0C214.0 649.0 206.8 631.4 202.5 619.0C175.9 542.1 179.3 452.7 211.8 381.1L214.5 375.1L255.5 396.0C278.1 407.6 296.6 417.0 296.7 417.0C296.9 417.0 298.5 413.9 300.4 410.2L303.8 403.4L262.9 382.4C240.4 370.9 222.0 361.1 222.0 360.6C221.9 357.1 244.0 322.6 255.6 308.1C270.5 289.6 300.2 259.8 303.6 260.1C304.1 260.1 316.5 275.3 331.3 293.8C346.0 312.3 358.9 328.6 360.0 329.8L362.0 332.2L368.0 327.4C373.3 323.3 373.9 322.5 372.6 321.1C371.3 319.6 325.1 262.9 318.3 254.4L315.0 250.3L322.8 244.7C341.8 231.1 374.5 213.6 396.0 205.6C405.8 202.0 431.7 194.0 433.5 194.0C434.1 194.0 439.0 214.1 444.4 238.8C449.8 263.4 454.5 283.7 454.6 283.9C455.0 284.4 467.0 282.0 468.6 281.1C469.4 280.7 466.7 267.4 459.9 238.0C454.5 214.6 450.0 194.4 449.8 193.0C449.5 190.6 449.8 190.5 459.5 188.8C491.9 183.4 532.5 183.5 565.4 189.1C577.7 191.2 595.0 194.9 595.0 195.5C595.0 195.7 592.6 199.2 589.6 203.4C579.3 217.7 569.7 238.8 562.9 261.9C557.7 279.8 557.9 280.4 565.3 267.5C577.6 245.7 590.5 228.7 607.3 212.2L617.7 201.8L627.6 205.5C644.2 211.5 678.1 229.0 693.5 239.4L707.5 248.9L712.7 243.2C715.6 240.1 717.9 237.2 718.0 236.9C718.0 236.5 709.6 226.4 699.2 214.5C688.9 202.5 679.9 191.9 679.1 190.9C677.8 189.1 678.1 189.0 686.5 189.0C691.2 189.0 727.6 188.1 767.2 186.9C806.8 185.8 839.4 185.0 839.5 185.2C839.7 185.4 833.1 221.1 824.9 264.5C816.7 307.9 809.9 344.2 809.8 345.0C809.6 345.8 800.5 335.3 789.5 321.8C778.2 307.9 769.0 297.3 768.3 297.5C767.6 297.7 746.2 315.4 720.9 336.7C695.5 358.0 673.4 376.6 671.8 377.9L668.8 380.3L658.4 369.2C652.6 363.1 647.1 357.9 646.1 357.5C644.6 357.0 613.0 373.3 585.5 388.8C583.9 389.7 587.4 385.7 607.8 363.9C618.3 352.5 627.0 342.9 627.0 342.7C627.0 341.5 611.8 332.8 600.0 327.1C492.3 275.7 365.3 326.4 320.6 438.6C302.9 483.2 303.0 541.2 320.9 586.2C349.8 658.9 413.4 706.9 493.0 716.1C503.7 717.3 528.6 716.8 538.3 715.1C558.1 711.7 493.7 735.9 461.5 743.9C425.6 752.8 382.3 756.8 353.0 753.9Z"/><path  fill="#F1EFE9" fill-rule="evenodd" d="M495.0 838.9C481.7 838.2 454.2 834.8 450.5 833.4C449.5 833.0 453.1 830.3 461.2 825.2C493.3 805.2 534.4 776.3 561.2 754.7C604.6 719.8 631.1 693.0 664.4 650.2C672.6 639.6 679.5 631.0 679.8 631.0C680.8 631.0 778.1 720.2 783.6 726.2C792.7 736.0 789.8 745.4 772.9 761.7C762.9 771.3 754.3 770.3 742.0 758.4L735.1 751.8L726.8 759.2C675.1 805.1 599.6 835.9 532.5 838.5C525.4 838.8 517.2 839.2 514.5 839.3C511.8 839.5 503.0 839.3 495.0 838.9Z"/></svg><span>Coatrack</span></a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#sin-senal">Sin señal</a>
+      <a href="#privacidad">Privacidad</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Para entrenadores personales</p>
+        <h1>Tus clientes, sus medidas y su <em>progreso.</em></h1>
+        <p class="lede">Coatrack reúne en el teléfono lo que hoy tienes en cuadernos y hojas sueltas: cada sesión, cada medición y cuánto ha avanzado cada cliente desde el primer día.</p>
+        <div class="cta">
+          <span class="btn play" aria-label="Próximamente en Google Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A0A0B" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4-9.2-9.4Zm10.3 10.5 2.6 2.6-11 6.3c-.4.2-.8.3-1.1.2l9.5-9.1Zm0-2.2L5 1.8c.3-.1.7 0 1.1.2l11 6.3-2.6 2.6Zm3.9-1.8 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-2.8-2.9 2.8-2.9Z"/></svg>
+            <span><small>Próximamente en</small><b>Google Play</b></span>
+          </span>
+          <a class="btn ghost" href="#funciones">Ver qué hace</a>
+        </div>
+      </div>
+
+      <div class="phone-col" aria-hidden="true">
+        <div class="scale"><div class="mark-line"></div></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="status"><span class="num">9:41</span><span>Progreso</span></div>
+            <h4>Laura Gómez</h4>
+            <p class="sub">Perder grasa · medida hace 3 días</p>
+            <div class="card">
+              <div class="label">Peso</div>
+              <div class="big num">68,4 <small>kg</small></div>
+              <div class="delta num">−3,2 kg desde el inicio</div>
+              <svg class="chart" viewBox="0 0 260 92" preserveAspectRatio="none">
+                <g stroke="#26262A" stroke-width="1">
+                  <line x1="0" y1="22" x2="260" y2="22"/><line x1="0" y1="52" x2="260" y2="52"/><line x1="0" y1="82" x2="260" y2="82"/>
+                </g>
+                <path class="path" d="M4 14 L40 20 L76 28 L112 30 L148 44 L184 52 L220 60 L256 70" fill="none" stroke="#E8B923" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                <circle cx="256" cy="70" r="4" fill="#E8B923"/>
+              </svg>
+            </div>
+            <div class="tiles">
+              <div class="tile"><div class="label">Grasa</div><b class="num">24,1%</b><i class="num">−2,6</i></div>
+              <div class="tile"><div class="label">Cintura</div><b class="num">78</b><i class="num">−5 cm</i></div>
+              <div class="tile"><div class="label">Sentadilla</div><b class="num">92</b><i class="num">+14 kg</i></div>
+            </div>
+            <div class="row"><div><span class="dot"></span>Pierna y glúteo</div><span class="num">5 ejercicios</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ruler" aria-hidden="true"></div>
+  </div>
+
+  <section id="funciones">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Todo el seguimiento en un solo lugar</h2>
+        <p>Pensada para entrenar en el gimnasio, no para llenar formularios: registras mientras tu cliente descansa entre series.</p>
+      </div>
+      <div class="grid">
+        <article class="feat">
+          <div class="idx">01</div>
+          <h3>Clientes</h3>
+          <p>La ficha de cada persona, con su objetivo y su historial completo.</p>
+          <ul>
+            <li>Activos, pausados o archivados</li>
+            <li>Aviso cuando alguien lleva un mes sin medirse</li>
+            <li>Notas técnicas: lesiones y restricciones</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <div class="idx">02</div>
+          <h3>Entrenar</h3>
+          <p>Arma la sesión con un catálogo de ejercicios y anota cada serie.</p>
+          <ul>
+            <li>Series, repeticiones y peso</li>
+            <li>Repetir la sesión anterior en un toque</li>
+            <li>Mapa de los músculos trabajados</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <div class="idx">03</div>
+          <h3>Medir</h3>
+          <p>Peso, perímetros y pliegues, con los cálculos hechos por ti.</p>
+          <ul>
+            <li>Porcentaje de grasa con plicómetro</li>
+            <li>Calorías y macros según el objetivo</li>
+            <li>Fuerza máxima estimada</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <div class="idx">04</div>
+          <h3>Progreso</h3>
+          <p>Cada cliente comparado consigo mismo, desde el primer día.</p>
+          <ul>
+            <li>Gráficas de evolución</li>
+            <li>Récords de la semana</li>
+            <li>Informe en PDF para enviarle</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="figures">
+        <div class="fig"><b class="num">374</b><span>ejercicios en el catálogo, con búsqueda sin tildes y por grupo muscular.</span></div>
+        <div class="fig"><b class="num">0<sup>señal</sup></b><span>para registrar: lo anotado se guarda y se envía cuando vuelve la conexión.</span></div>
+        <div class="fig"><b class="num">1</b><span>PDF por cliente, con su resumen y su historial, listo para compartir.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sin-senal">
+    <div class="wrap">
+      <div class="split">
+        <div class="panel">
+          <div class="idx">Sin señal</div>
+          <h3>El sótano del gimnasio no es problema</h3>
+          <p>Si se cae la conexión, Coatrack sigue funcionando: las mediciones y las sesiones quedan en el teléfono y se envían solas cuando vuelve la señal.</p>
+          <div class="queue" aria-hidden="true">
+            <div class="sent">Medición · Laura Gómez <span>Enviada</span></div>
+            <div>Sesión · Andrés Ruiz <span>Esperando señal</span></div>
+          </div>
+        </div>
+        <div class="panel" id="privacidad">
+          <div class="idx">Privacidad</div>
+          <h3>Los datos de tus clientes son tuyos</h3>
+          <p>No vendemos ni compartimos información con terceros para publicidad. Solo tú ves las fichas de tus clientes.</p>
+          <p>Puedes eliminar tu cuenta y todos sus datos desde la app en cualquier momento.</p>
+          <p><a href="/privacidad">Política de privacidad</a> &nbsp;·&nbsp; <a href="/eliminar-cuenta">Eliminar cuenta</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="wrap">
+      <p class="eyebrow">Muy pronto</p>
+      <h2>Mide. Entrena. <em style="font-style:normal;color:var(--gold)">Demuestra el avance.</em></h2>
+      <span class="btn play" aria-label="Próximamente en Google Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A0A0B" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4-9.2-9.4Zm10.3 10.5 2.6 2.6-11 6.3c-.4.2-.8.3-1.1.2l9.5-9.1Zm0-2.2L5 1.8c.3-.1.7 0 1.1.2l11 6.3-2.6 2.6Zm3.9-1.8 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-2.8-2.9 2.8-2.9Z"/></svg>
+        <span><small>Próximamente en</small><b>Google Play</b></span>
+      </span>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#" aria-label="Coatrack"><svg class="mark" role="img" aria-label="Coatrack" xmlns="http://www.w3.org/2000/svg" viewBox="150 150 720 720"><path  fill="#E8B923" fill-rule="evenodd" d="M432.2 829.5C406.8 823.1 385.9 815.1 362.1 803.0C339.6 791.5 339.7 792.4 360.6 791.7C387.6 790.8 404.8 788.3 434.0 781.0C509.9 762.1 598.4 713.4 652.9 660.5L665.3 648.5L657.5 658.5C617.0 710.2 566.1 755.1 491.9 804.8C467.6 821.0 448.4 833.0 446.8 833.0C446.1 832.9 439.5 831.4 432.2 829.5ZM353.0 753.9C329.1 751.6 304.0 745.4 281.0 736.3C267.5 731.0 268.1 731.5 257.3 718.0C246.5 704.5 237.0 690.7 228.1 675.1L221.0 662.7L261.3 642.2C283.4 631.0 301.9 621.4 302.5 620.9C303.1 620.3 302.2 617.6 300.2 613.4L297.0 606.9L281.7 614.8C255.3 628.6 215.3 649.0 214.8 649.0C214.0 649.0 206.8 631.4 202.5 619.0C175.9 542.1 179.3 452.7 211.8 381.1L214.5 375.1L255.5 396.0C278.1 407.6 296.6 417.0 296.7 417.0C296.9 417.0 298.5 413.9 300.4 410.2L303.8 403.4L262.9 382.4C240.4 370.9 222.0 361.1 222.0 360.6C221.9 357.1 244.0 322.6 255.6 308.1C270.5 289.6 300.2 259.8 303.6 260.1C304.1 260.1 316.5 275.3 331.3 293.8C346.0 312.3 358.9 328.6 360.0 329.8L362.0 332.2L368.0 327.4C373.3 323.3 373.9 322.5 372.6 321.1C371.3 319.6 325.1 262.9 318.3 254.4L315.0 250.3L322.8 244.7C341.8 231.1 374.5 213.6 396.0 205.6C405.8 202.0 431.7 194.0 433.5 194.0C434.1 194.0 439.0 214.1 444.4 238.8C449.8 263.4 454.5 283.7 454.6 283.9C455.0 284.4 467.0 282.0 468.6 281.1C469.4 280.7 466.7 267.4 459.9 238.0C454.5 214.6 450.0 194.4 449.8 193.0C449.5 190.6 449.8 190.5 459.5 188.8C491.9 183.4 532.5 183.5 565.4 189.1C577.7 191.2 595.0 194.9 595.0 195.5C595.0 195.7 592.6 199.2 589.6 203.4C579.3 217.7 569.7 238.8 562.9 261.9C557.7 279.8 557.9 280.4 565.3 267.5C577.6 245.7 590.5 228.7 607.3 212.2L617.7 201.8L627.6 205.5C644.2 211.5 678.1 229.0 693.5 239.4L707.5 248.9L712.7 243.2C715.6 240.1 717.9 237.2 718.0 236.9C718.0 236.5 709.6 226.4 699.2 214.5C688.9 202.5 679.9 191.9 679.1 190.9C677.8 189.1 678.1 189.0 686.5 189.0C691.2 189.0 727.6 188.1 767.2 186.9C806.8 185.8 839.4 185.0 839.5 185.2C839.7 185.4 833.1 221.1 824.9 264.5C816.7 307.9 809.9 344.2 809.8 345.0C809.6 345.8 800.5 335.3 789.5 321.8C778.2 307.9 769.0 297.3 768.3 297.5C767.6 297.7 746.2 315.4 720.9 336.7C695.5 358.0 673.4 376.6 671.8 377.9L668.8 380.3L658.4 369.2C652.6 363.1 647.1 357.9 646.1 357.5C644.6 357.0 613.0 373.3 585.5 388.8C583.9 389.7 587.4 385.7 607.8 363.9C618.3 352.5 627.0 342.9 627.0 342.7C627.0 341.5 611.8 332.8 600.0 327.1C492.3 275.7 365.3 326.4 320.6 438.6C302.9 483.2 303.0 541.2 320.9 586.2C349.8 658.9 413.4 706.9 493.0 716.1C503.7 717.3 528.6 716.8 538.3 715.1C558.1 711.7 493.7 735.9 461.5 743.9C425.6 752.8 382.3 756.8 353.0 753.9Z"/><path  fill="#F1EFE9" fill-rule="evenodd" d="M495.0 838.9C481.7 838.2 454.2 834.8 450.5 833.4C449.5 833.0 453.1 830.3 461.2 825.2C493.3 805.2 534.4 776.3 561.2 754.7C604.6 719.8 631.1 693.0 664.4 650.2C672.6 639.6 679.5 631.0 679.8 631.0C680.8 631.0 778.1 720.2 783.6 726.2C792.7 736.0 789.8 745.4 772.9 761.7C762.9 771.3 754.3 770.3 742.0 758.4L735.1 751.8L726.8 759.2C675.1 805.1 599.6 835.9 532.5 838.5C525.4 838.8 517.2 839.2 514.5 839.3C511.8 839.5 503.0 839.3 495.0 838.9Z"/></svg><span>Coatrack</span></a>
+      <p>© 2026 Sebastián Giraldo Anaya · Medellín, Colombia</p>
+    </div>
+    <nav aria-label="Legal">
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="/terminos">Términos y condiciones</a>
+      <a href="/eliminar-cuenta">Eliminar cuenta</a>
+      <a href="mailto:coatrack@sebasg.com">coatrack@sebasg.com</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
